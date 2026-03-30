@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME CUSTOMIZATION
+   ==========================================================================
+   
+   This file uses CSS variables for easy theming. To customize the theme:
+   
+   1. Edit the CSS variables in :root (light mode) and [data-theme="dark"] (dark mode)
+   2. Update the values to match your desired color scheme
+   3. All components will automatically use these variables
+   
+   For a complete customization guide, see: docs/THEME_CUSTOMIZATION.md
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* ---------------------------------------------------------------------
+       Brand Colors (Primary Theme)
+       --------------------------------------------------------------------- */
+    --color-primary: #d97706;        /* Main brand color - amber-600 */
+    --color-primary-dark: #b45309;   /* Hover/active states - amber-700 */
+    --color-primary-light: #fcd34d;  /* Accents/highlights - amber-300 */
+    --color-secondary: #059669;       /* Secondary actions - emerald-600 */
+    --color-accent: #2563eb;          /* Links/forms - blue-600 */
+    
+    /* ---------------------------------------------------------------------
+       UI Colors
+       --------------------------------------------------------------------- */
+    --color-background: #ffffff;
+    --color-foreground: #09090b;
+    --color-muted: #f4f4f5;
+    --color-muted-foreground: #71717a;
+    --color-border: #e4e4e7;
+    --color-card: #ffffff;
+    --color-card-foreground: #09090b;
+    
+    /* ---------------------------------------------------------------------
+       Gradients
+       --------------------------------------------------------------------- */
+    --gradient-primary: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+    --gradient-secondary: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    
+    /* ---------------------------------------------------------------------
+       Typography
+       --------------------------------------------------------------------- */
+    --font-primary: var(--font-inter);
+    --font-display: var(--font-playfair);
+    
+    /* ---------------------------------------------------------------------
+       Border Radius
+       --------------------------------------------------------------------- */
+    --radius-default: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    /* ---------------------------------------------------------------------
+       shadcn/ui HSL Variables (for component compatibility)
+       --------------------------------------------------------------------- */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 38 92% 50%;           /* Maps to --color-primary */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 160 84% 39%;        /* Maps to --color-secondary */
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 217.2 91% 60%;         /* Maps to --color-accent */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 38 92% 50%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  /* Dark Mode Overrides */
+  [data-theme="dark"],
+  .dark {
+    /* Brand Colors - Adjusted for dark mode visibility */
+    --color-primary: #f59e0b;        /* amber-500 - lighter for contrast */
+    --color-primary-dark: #d97706;   /* amber-600 */
+    --color-primary-light: #fde68a;  /* amber-200 */
+    --color-secondary: #10b981;      /* emerald-500 */
+    --color-accent: #3b82f6;        /* blue-500 */
+    
+    /* UI Colors */
+    --color-background: #09090b;
+    --color-foreground: #fafafa;
+    --color-muted: #27272a;
+    --color-muted-foreground: #a1a1aa;
+    --color-border: #27272a;
+    --color-card: #09090b;
+    --color-card-foreground: #fafafa;
+    
+    /* shadcn/ui HSL Variables */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 160 60% 45%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  .font-display {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------
+     Gradient Utilities
+     --------------------------------------------------------------------- */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .premium-shadow {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .luxury-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .desert-gradient {
+    background: var(--gradient-primary);
+  }
+
+  .premium-card {
+    @apply bg-white/95 backdrop-blur-sm border-0 premium-shadow rounded-2xl;
+  }
+
+  /* ---------------------------------------------------------------------
+     Animation Utilities
+     --------------------------------------------------------------------- */
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-animation {
+    animation: stagger 0.6s ease-out forwards;
+  }
+
+  @keyframes stagger {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Text truncation utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Mobile-specific improvements */
+  @media (max-width: 640px) {
+    /* Prevent text overflow */
+    .mobile-text-safe {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      max-width: 100%;
+    }
+
+    /* Ensure buttons don't overflow */
+    .mobile-button {
+      min-width: 0;
+      flex-shrink: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Better spacing on mobile */
+    .mobile-spacing {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    /* Ensure buttons don't overflow */
+    .btn-mobile {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    /* Better text wrapping on mobile */
+    .mobile-text {
+      word-break: break-word;
+      hyphens: auto;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-primary);
+  opacity: 0.9;
+}
+
+/* Ensure images don't overflow on mobile */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better mobile touch targets */
+@media (max-width: 768px) {
+  button,
+  a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
